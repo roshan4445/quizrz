@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Quiz App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="quiz2.css">
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+    <div id="loadingOverlay" class="fixed inset-0 bg-black/60 flex flex-col justify-center items-center z-50 hidden">
+        <div class="loader"></div>
+        <p class="text-white mt-4 font-bold">Gemini is generating your questions...</p>
+    </div>
+
+    <div id="logincontainer" class="flex flex-col justify-center items-center min-h-screen">
+        <img src="https://img.freepik.com/free-vector/quiz-word-concept_23-2147852942.jpg" class="w-[200px] mb-5 rounded-lg shadow-lg" />
+        <div class="bg-white shadow-xl rounded-xl w-11/12 max-w-md p-6">
+            <h1 class="text-center text-2xl font-bold mb-6">Quiz Login</h1>
+            <div class="mb-4">
+                <label class="block text-gray-700 font-semibold mb-2">Name</label>
+                <input type="text" id="name" class="w-full px-3 py-2 border rounded-md" placeholder="Enter name">
+            </div>
+            <div class="mb-6">
+                <label class="block text-gray-700 font-semibold mb-2">Email</label>
+                <input type="email" id="email" class="w-full px-3 py-2 border rounded-md" placeholder="Enter email">
+            </div>
+            <button id="loginbtn" class="w-full bg-blue-600 text-white font-bold py-2 rounded-md hover:bg-blue-700 transition">Login</button>
+        </div>
+    </div>
+
+    <div id="customselection" class="flex flex-col justify-center items-center min-h-screen hidden px-4">
+        <div class="bg-white shadow-xl rounded-xl w-full max-w-lg p-6">
+            <h2 class="text-xl font-bold mb-4 border-b pb-2">Customize Your Quiz</h2>
+            <div class="space-y-4">
+                <div>
+                    <label class="block font-semibold">Number of Questions</label>
+                    <select id="numberofquestions" class="w-full p-2 border rounded-md bg-gray-50">
+                        <option value="5">5 Questions</option>
+                        <option value="10">10 Questions</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-semibold">Difficulty</label>
+                    <select id="difficulty" class="w-full p-2 border rounded-md bg-gray-50">
+                        <option value="easy">Easy</option>
+                        <option value="medium">Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-semibold">Subject</label>
+                    <select id="subject" class="w-full p-2 border rounded-md bg-gray-50">
+                        <option value="Python">Python</option>
+                        <option value="CSS">CSS</option>
+                        <option value="HTML">HTML</option>
+                        <option value="JavaScript">JavaScript</option>
+                    </select>
+                </div>
+                <button id="taketest" class="w-full bg-green-600 text-white font-bold py-3 rounded-md hover:bg-green-700 transition">Start Quiz</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="quizcontainer" class="max-w-3xl mx-auto p-4 hidden">
+        <div class="flex justify-between items-center bg-white p-4 rounded-lg shadow-md mb-6">
+            <div>
+                <h1 id="displayname" class="font-bold text-blue-600">Name: </h1>
+                <p id="score" class="text-gray-700 font-semibold">Score: 0</p>
+            </div>
+        </div>
+        <div id="questionscontainer"></div>
+        <div id="optionscontainer" class="space-y-3 mt-4"></div>
+        <div class="mt-8 flex gap-4">
+            <button id="nxtbtn" class="flex-1 bg-blue-600 text-white py-3 rounded-lg font-bold shadow hover:bg-blue-700">Next Question</button>
+            <button id="restart" class="hidden flex-1 bg-gray-600 text-white py-3 rounded-lg font-bold shadow">Restart</button>
+            <button id="logout" class="hidden flex-1 bg-red-600 text-white py-3 rounded-lg font-bold shadow">Logout</button>
+        </div>
+    </div>
+
+    <script src="quiz2.js"></script>
+</body>
+
+</html>
